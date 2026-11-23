@@ -40,11 +40,25 @@ class User extends Authenticatable
         ];
     }
 
-    public function tabelaResponsavel() {
-        return $this->belongsTo(UsuarioHasTrilhas::class, 'usuarios_id');
-    }
-
     public function tipo() {
         return $this->belongsTo(Tipos::class, 'tipos_id');
     }
+
+    public function isGestor() {
+        return $this->tipo?->nome == 'gestor';
+    }
+
+    public function isAssociado() {
+        return $this->tipo?->nome == 'associado';
+    }
+
+    public function trilhasParticipantes() {
+        return $this->belongsToMany(
+            Trilhas::class,
+            'usuarios_has_trilhas',
+            'usuarios_id',
+            'trilhas_id'
+        )->withTimestamps();
+    }
+
 }

@@ -26,12 +26,17 @@ class Trilhas extends Model
         return $this->belongsTo(User::class, 'responsavel_id');
     }
 
-    public function tabelaResponsavel() {
-        return $this->belongsTo(UsuarioHasTrilhas::class, 'trilhas_id');
-    }
-
     public function possuiConteudos(): HasMany {
         return $this->hasMany(Conteudos::class, 'trilhas_id');
+    }
+
+    public function associados() {
+        return $this->belongsToMany(
+            User::class,
+            'usuarios_has_trilhas',
+            'trilhas_id',   
+            'usuarios_id'  
+        )->withTimestamps();
     }
 
 }

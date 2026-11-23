@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use App\Models\Trilhas;
@@ -13,6 +14,8 @@ class TrilhasController extends Controller
     //
     public function index() {
         $trilhas = Trilhas::with('responsavel')->get();
+
+        $user_id = Auth::id();
 
         //@dd($trilhas);
         return view('trilhas.index', ['trilhas' => $trilhas]);

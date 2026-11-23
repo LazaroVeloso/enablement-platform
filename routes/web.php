@@ -5,6 +5,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TrilhasController;
 use App\Http\Controllers\ConteudosController;
+use App\Http\Controllers\AuthController;
 
 
 Route::get('/', function () {
@@ -19,21 +20,27 @@ Route::get('/users/create', [UserController::class, 'create'])->name('users.crea
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
-Route::get('/home', [HomeController::class, 'index'])->name('home.index');
+Route::get('/login', [AuthController::class, 'create'])->name('login')->middleware('guest');
+Route::post('/login', [AuthController::class, 'store'])->name('login.store')->middleware(['guest', 'throttle:5,1']);
+Route::post('/logout', [AuthController::class, 'destroy'])->name('logout')->middleware('auth');
 
-Route::get('/trilhas', [TrilhasController::class, 'index'])->name('trilhas.index');
-Route::get('/trilhas/create', [TrilhasController::class, 'create'])->name('trilhas.create');
-Route::get('/trilhas/{trilha}', [TrilhasController::class, 'show'])->name('trilhas.show');
-Route::get('/trilhas/{trilha}/edit', [TrilhasController::class, 'edit'])->name('trilhas.edit');
-Route::post('/trilhas', [TrilhasController::class, 'store'])->name('trilhas.store');
-Route::put('/trilhas/{trilha}', [TrilhasController::class, 'update'])->name('trilhas.update');
-Route::delete('/trilhas/{trilha}', [TrilhasController::class, 'destroy'])->name('trilhas.destroy');
+Route::middleware(['auth', 'tipo:gestor,associado'])->group(function () {
+    Route::get('/conteudos', [ConteudosController::class, 'index'])->name('conteudos.index');
+    Route::get('/conteudos/{conteudo}', [ConteudosController::class, 'show'])->name('conteudos.show');
+    Route::get('/home', [HomeController::class, 'index'])->name('home.index');
+    Route::get('/trilhas', [TrilhasController::class, 'index'])->name('trilhas.index');
+    Route::get('/trilhas/{trilha}', [TrilhasController::class, 'show'])->name('trilhas.show');
+});
 
-Route::get('/conteudos', [ConteudosController::class, 'index'])->name('conteudos.index');
-Route::get('/conteudos/create', [ConteudosController::class, 'create'])->name('conteudos.create');
-Route::get('/conteudos/{conteudo}', [ConteudosController::class, 'show'])->name('conteudos.show');
-Route::get('/conteudos/{conteudo}/edit', [ConteudosController::class, 'edit'])->name('conteudos.edit');
-Route::post('/conteudos', [ConteudosController::class, 'store'])->name('conteudos.store');
-Route::put('/conteudos/{conteudo}', [ConteudosController::class, 'update'])->name('conteudos.update');
-Route::delete('/conteudos/{conteudo}', [ConteudosController::class, 'destroy'])->name('conteudos.destroy');
-
+Route::middleware(['auth', 'tipo:gestor'])->group(function () {
+    Route::get('/trilhas/create', [TrilhasController::class, 'create'])->name('trilhas.create');
+    Route::post('/trilhas', [TrilhasController::class, 'store'])->name('trilhas.store');
+    Route::get('/trilhas/{trilha}/edit', [TrilhasController::class, 'edit'])->name('trilhas.edit');
+    Route::put('/trilhas/{trilha}', [TrilhasController::class, 'update'])->name('trilhas.update');
+    Route::delete('/trilhas/{trilha}', [TrilhasController::class, 'destroy'])->name('trilhas.destroy');
+    Route::get('/conteudos/create', [ConteudosController::class, 'create'])->name('conteudos.create');
+    Route::get('/conteudos/{conteudo}/edit', [ConteudosController::class, 'edit'])->name('conteudos.edit');
+    Route::post('/conteudos', [ConteudosController::class, 'store'])->name('conteudos.store');
+    Route::put('/conteudos/{conteudo}', [ConteudosController::class, 'update'])->name('conteudos.update');
+    Route::delete('/conteudos/{conteudo}', [ConteudosController::class, 'destroy'])->name('conteudos.destroy');
+});

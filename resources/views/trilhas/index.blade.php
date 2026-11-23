@@ -50,7 +50,7 @@
                     @endif
                 </td>
                 <td class="border-2 bg-gray-400 hover:bg-[#00FF00]"> <a href="{{ route('trilhas.show', $trilha->id) }}">Ver</a> </td>
-                <td class="border-2 bg-gray-400 hover:bg-yellow-500"> <a href="{{ route('trilhas.edit', $trilha->id) }}">Editar</a> </td>
+                <td class="hidden border-2 bg-gray-400 hover:bg-yellow-500"> <a href="{{ route('trilhas.edit', $trilha->id) }}">Editar</a> </td>
                 <td class="border-2 bg-gray-400 hover:bg-red-500">    
                     <form action="{{ route('trilhas.destroy', $trilha->id) }}" method="POST">
                         @csrf

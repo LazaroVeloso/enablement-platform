@@ -8,9 +8,5 @@ class Usuario_has_trilhas extends Model
 {
     //
 
-    protected $fillable = [
-        'usuarios_id',
-        'tabela_id'
-    ];
 
 }
