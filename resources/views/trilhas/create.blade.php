@@ -8,9 +8,8 @@
 <div class="grid min-h-screen place-items-center">
     <div class="w-11/12 p-12 bg-white sm:w-8/12 md:w-1/2 lg:w-5/12">
         <h1 class="text-xl font-semibold">Criar Trilha? <span class="font-normal">preencha os dados</span></h1>
-        <form action="{{ route('trilhas.create') }}" method="POST">
+        <form action="{{ route('trilhas.store') }}" method="POST">
         @csrf
-        @method('PUT')
 
             <label for="titulo" class="block text-xs font-semibold text-gray-600 uppercase">Título</label>
             <input id="titulo" type="text" name="titulo" placeholder="Ex: Trilha FrontEnd" class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner" required />
@@ -27,17 +26,6 @@
             <label for="data_fim" class="block mt-2 text-xs font-semibold text-gray-600 uppercase">Data Fim</label>
             <input id="data_fim" type="date" name="data_fim"  class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner" required />
             @error('data_fim') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-
-            <label for="responsavel_id" class="block mt-2 text-xs font-semibold text-gray-600 uppercase">Responsável</label>
-            <select id="responsavel_id" name="responsavel_id" class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner" required>
-                <option value="">Selecione</option>
-                @foreach($users as $user)
-                    <option>
-                        {{ $user->name }}
-                    </option>
-                @endforeach
-            </select>
-            @error('responsavel_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
 
             <label class="flex items-center gap-2 mt-4 text-xs font-semibold text-gray-600 uppercase">
                 <input type="hidden" name="ativo" value="0">

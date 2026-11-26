@@ -10,6 +10,12 @@
 <body>
     
     <div class="h-dvh mx-auto">
+    @auth
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Sair</button>
+        </form>
+    @endauth    
     @yield('content')
     </div>
 </body>

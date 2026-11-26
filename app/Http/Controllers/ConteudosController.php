@@ -3,63 +3,79 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\DB;
 use App\Models\Conteudos;
 use App\Models\Trilhas;
-use Illuminate\Support\Facades\DB;
 
 
 class ConteudosController extends Controller
 {
-
-    public function index() {
-        $conteudos =  Conteudos::with('trilha')->get();
-        return view('conteudos.index', ['conteudos' => $conteudos]);
-    }
-
-
-    public function store(Request $request)
+    public function index()
     {
-        $conteudos = $request->validate([
-            'link' => 'required|string|max:255',
-            'nome' => 'required|string|max:255',
-            'sequencia' => 'required|integer',
-            'descricao' => 'string|max:255',
-            'formato' => 'required|string|max:255',
-            'trilhas_id' => 'required|integer'
-        ]);
-        //@dd($request);
-        
-        DB::transaction(function () use ($conteudos) {
-            Conteudos::create([
-                'link' => $conteudos['link'],
-                'nome' => $conteudos['nome'],
-                'sequencia' => $conteudos['sequencia'],
-                'descricao' => $conteudos['descricao'],
-                'formato' => $conteudos['formato'],  
-                'trilhas_id' =>$conteudos['trilhas_id'],
-            ]);
-        });
+        Gate::authorize('viewAny', Conteudos::class);
 
-        return redirect()->route('conteudos.index')->with('success', 'Usuário atualizado!');
+        $conteudos = Conteudos::with('trilha')
+            ->whereHas('trilha', fn($q) => $q->where('responsavel_id', Auth::id()))
+            ->get();
+
+        return view('conteudos.index', compact('conteudos'));
     }
 
-    public function create() {
-        $trilhas = Trilhas::all();
+    public function create()
+    {
+        Gate::authorize('create', Conteudos::class);
+
+        $trilhas = Trilhas::where('responsavel_id', Auth::id())->get();
         return view('conteudos.create', compact('trilhas'));
     }
 
-    public function show(Conteudos $conteudo) { 
+    public function store(Request $request)
+    {
+        Gate::authorize('create', Conteudos::class);
+
+        $dados = $request->validate([
+            'link'       => 'required|string|max:255',
+            'nome'       => 'required|string|max:255',
+            'sequencia'  => 'required|integer',
+            'descricao'  => 'nullable|string|max:255',
+            'formato'    => 'required|string|max:255',
+            'trilhas_id' => 'required|integer|exists:trilhas,id',
+        ]);
+
+        // Confirma no servidor que a trilha pertence ao gestor logado
+        $trilha = Trilhas::findOrFail($dados['trilhas_id']);
+        if ($trilha->responsavel_id !== Auth::id()) {
+            abort(404);
+        }
+
+        DB::transaction(fn() => Conteudos::create($dados));
+
+        return redirect()->route('conteudos.index')->with('success', 'Conteúdo criado!');
+    }
+
+    public function show(Conteudos $conteudo)
+    {
+        
+        Gate::authorize('view', $conteudo);
+
         $trilha_id = $conteudo->trilhas_id;
         return view('conteudos.show', compact('conteudo', 'trilha_id'));
     }
 
-    public function edit(Conteudos $conteudo) {
-        $trilhas = Trilhas::all();
+    public function edit(Conteudos $conteudo)
+    {
+        Gate::authorize('update', $conteudo);
+
+        $trilhas = Trilhas::where('responsavel_id', Auth::id())->get();
         return view('conteudos.edit', compact('conteudo', 'trilhas'));
     }
 
-    //UPDATE
-    public function update(Request $request, Conteudos $conteudo) {
+    public function update(Request $request, Conteudos $conteudo)
+    {
+        Gate::authorize('update', $conteudo);
+
         $dados = $request->validate([
             'nome'       => 'required|string|max:255',
             'link'       => 'required|string|max:255',
@@ -69,17 +85,22 @@ class ConteudosController extends Controller
             'trilhas_id' => 'required|integer|exists:trilhas,id',
         ]);
 
+        // Confirma que a trilha de destino também é do gestor
+        $trilha = Trilhas::findOrFail($dados['trilhas_id']);
+        if ($trilha->responsavel_id !== Auth::id()) {
+            abort(404);
+        }
+
         $conteudo->update($dados);
 
-        return redirect()->route('trilhas.index')->with('success', 'Conteúdo atualizado!');
+        return redirect()->route('conteudos.index')->with('success', 'Conteúdo atualizado!');
     }
 
-    // DELETE
-    public function destroy(Conteudos $conteudo) {
-        //@dd($conteudo);
+    public function destroy(Conteudos $conteudo)
+    {
+        Gate::authorize('delete', $conteudo);
         $conteudo->delete();
 
-        return redirect()->route('conteudos.index')->with('success', 'Conteúdo removido! ');
+        return redirect()->route('conteudos.index')->with('success', 'Conteúdo removido!');
     }
-
 }

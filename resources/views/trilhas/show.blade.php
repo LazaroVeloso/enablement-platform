@@ -11,8 +11,9 @@
 
     <div class="flex">
         <h1 class="text-[54px] font-extrabold">{{ $trilha->titulo }}</h1>
+        @can('update', $trilha)
         <a class="border-2 bg-gray-400 hover:bg-yellow-500 w-15 h-8 rounded-3xl text-center my-8 ml-2" href="{{ route('trilhas.edit', $trilha->id) }}">Editar</a>
-
+        @endcan
     </div>
 
     <div class="flex flex-col gap-4">
@@ -51,9 +52,9 @@
         <div class="border-2 p-2 bg-gray-300">
             <div class="flex items-center font-medium text-2xl">
                 <h2 class="text-black">Conteúdos</h2>
-                <a href="{{ route('trilhas.create') }}">
+                @can('create', App\Models\Conteudos::class)
                     <a href="{{ route('conteudos.create') }}" class="text-[40px] border hover:shadow-lg text-center bg-green-300 w-15 ml-2 h-14 rounded-3xl hover:bg-yellow-300">+</a>
-                </a>
+                @endcan
             </div>
             <div class="overflow-x-scroll">
             @foreach ($trilha->possuiConteudos as $conteudo)

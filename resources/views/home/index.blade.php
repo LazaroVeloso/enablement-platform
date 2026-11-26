@@ -18,9 +18,11 @@
 
     <ul class="nav nav-pills flex-column mb-auto">
 
+        @if(auth()->user()->isGestor())
         <li>
             <a href="{{ route('users.index') }}">Usuários</a>
         </li>
+        @endif
 
         <li>
             <a href="{{ route('trilhas.index') }}">Trilhas</a>

@@ -26,17 +26,6 @@
             <input id="data_fim" type="date" name="data_fim" value="{{ old('data_fim', $trilha->data_fim->format('Y-m-d')) }}" class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner" required />
             @error('data_fim') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
 
-            <label for="responsavel_id" class="block mt-2 text-xs font-semibold text-gray-600 uppercase">Responsável</label>
-            <select id="responsavel_id" name="responsavel_id" class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner" required>
-                <option value="">Selecione</option>
-                @foreach($users as $user)
-                    <option value="{{ $user->id }}" {{ old('responsavel_id', $trilha->responsavel_id) == $user->id ? 'selected' : '' }}>
-                        {{ $user->name }}
-                    </option>
-                @endforeach
-            </select>
-            @error('responsavel_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-
             <label class="flex items-center gap-2 mt-4 text-xs font-semibold text-gray-600 uppercase">
                 <input type="hidden" name="ativo" value="0">
                 <input type="checkbox" name="ativo" value="1" @checked(old('ativo', $trilha->ativo))>

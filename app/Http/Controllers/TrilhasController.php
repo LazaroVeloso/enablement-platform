@@ -8,38 +8,45 @@ use Illuminate\Http\Request;
 use App\Models\Trilhas;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class TrilhasController extends Controller
 {
     //
     public function index() {
-        $trilhas = Trilhas::with('responsavel')->get();
 
-        $user_id = Auth::id();
+        $user = Auth::user();
+        //dd($user, $user->isGestor());
+        if($user->isGestor()) {
+            $trilhas = Trilhas::with('responsavel')->where('responsavel_id', $user->id)
+            ->get();
+        } else {
+            $trilhas = $user->trilhasParticipantes()->with('responsavel')->get();
+        }
 
-        //@dd($trilhas);
-        return view('trilhas.index', ['trilhas' => $trilhas]);
+        return view('trilhas.index', compact('trilhas'));
     }
 
 
     public function store(Request $request)
     {
+        Gate::authorize('create', Trilhas::class);
+
         $trilhas = $request->validate([
             'titulo' => 'required|string|max:255',
             'description' => 'required|string|max:255',
             'ativo' => 'boolean',
-            'responsavel_id' => 'required|integer',
             'data_inicio' => 'required|date',
             'data_fim' => 'required|date',
 
         ]);
-        //@dd($request->all());
+
         DB::transaction(function () use ($trilhas) {
             Trilhas::create([
                 'titulo' => $trilhas['titulo'],
                 'description' => $trilhas['description'],
                 'ativo' => $trilhas['ativo'] ?? false,
-                'responsavel_id' => $trilhas['responsavel_id'], 
+                'responsavel_id' => Auth::id(), 
                 'data_inicio' => $trilhas['data_inicio'],
                 'data_fim' => $trilhas['data_fim'],
             ]);
@@ -50,34 +57,30 @@ class TrilhasController extends Controller
 
     public function create() {
 
-        $users = User::whereHas('tipo', function (Builder $query) {  
-            $query->where('nome', 'gestor'); // query = pesquisa no banco
-        })->get();
-
-        return view('trilhas.create', compact('users'));
+        Gate::authorize('create', Trilhas::class);
+        return view('trilhas.create');
     }
 
     public function show(Trilhas $trilha) { 
-        //@dd($user);
+
+        Gate::authorize('view', $trilha);
         return view('trilhas.show', compact('trilha'));
     }
 
     public function edit(Trilhas $trilha) {
-
-        $users = User::whereHas('tipo', function (Builder $query) {
-            $query->where('nome', 'gestor');
-        })->get();
-
-        return view('trilhas.edit', compact('trilha', 'users'));
+        Gate::authorize('update', $trilha);
+        return view('trilhas.edit', compact('trilha'));
     }
 
     //UPDATE
     public function update(Request $request, Trilhas $trilha) {
+        
+        Gate::authorize('update', $trilha);
+        
         $dados = $request->validate([
             'titulo' => 'required|string|max:255',
             'description' => 'required|string|max:255',
             'ativo' => 'boolean',
-            'responsavel_id' => 'required|integer',
             'data_inicio' => 'required|date',
             'data_fim' => 'required|date',
         ]);  //testar se funciona
@@ -89,7 +92,13 @@ class TrilhasController extends Controller
 
     // DELETE
     public function destroy(Trilhas $trilha) {
-        $trilha->delete();
+       
+        Gate::authorize('delete', $trilha);
+       
+        DB::transaction(function () use ($trilha) {
+            $trilha->associados()->detach(); 
+            $trilha->delete();
+        });
 
         return redirect()->route('trilhas.index')->with('success', 'Trilhas removida! ');
     }

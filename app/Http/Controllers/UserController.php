@@ -6,6 +6,8 @@ use App\Models\User;
 use App\Models\Tipos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+
 
 class UserController extends Controller
 {
@@ -81,7 +83,12 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email,' . $user->id,
             'cpf' => 'required|string|unique:users,cpf,' . $user->id,
             'tipos_id' => 'required|integer|exists:tipos,id',
+            'password' => 'nullable|string|max:255',
         ]);
+
+        if (! $request->filled('password')) {
+            unset($dados['password']);
+        }
 
         $imageName = $user->image; 
 

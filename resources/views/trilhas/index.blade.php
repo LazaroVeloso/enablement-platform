@@ -9,11 +9,19 @@
             Voltar
         </a>
         <h1 class="text-[54px] font-extrabold bg-black text-white text-center">
-            Listagem de Trilhas
+            @if(auth()->user()->isAssociado())
+                Minhas trilhas
+            @else
+                Listagem de Trilhas
+            @endif
         </h1>
+        @can('create', App\Models\Trilhas::class)
         <a href="{{ route('trilhas.create') }}">
             <button class="text-[40px] bg-green-300 w-20 h-20 my-5 rounded-3xl hover:bg-yellow-300">+</button>
         </a>
+        @else
+            <span class="invisible block w-20 h-20 my-5" aria-hidden="true"></span>
+        @endcan
     </div>
 
     <table class="text-center mx-auto w-full">
@@ -30,7 +38,7 @@
             </tr>
         </thead>
         <tbody>
-        @foreach($trilhas as $trilha)
+        @forelse($trilhas as $trilha)
             <tr class="bg-[#87CEFA]">
                 <td class="border-6">{{$trilha->id}}</td>
                 <td class="border-6">{{$trilha->titulo}}</td>
@@ -50,7 +58,14 @@
                     @endif
                 </td>
                 <td class="border-2 bg-gray-400 hover:bg-[#00FF00]"> <a href="{{ route('trilhas.show', $trilha->id) }}">Ver</a> </td>
-                <td class="hidden border-2 bg-gray-400 hover:bg-yellow-500"> <a href="{{ route('trilhas.edit', $trilha->id) }}">Editar</a> </td>
+                @can('update', $trilha)
+                    <td class="border-2 bg-gray-400 hover:bg-yellow-500">
+                        <a href="{{ route('trilhas.edit', $trilha->id) }}">
+                            Editar
+                        </a>
+                    </td>
+                @endcan
+                @can('delete', $trilha)
                 <td class="border-2 bg-gray-400 hover:bg-red-500">    
                     <form action="{{ route('trilhas.destroy', $trilha->id) }}" method="POST">
                         @csrf
@@ -58,8 +73,19 @@
                         <button type="submit">Excluir</button>
                     </form>
                 </td>
+                @endcan
             </tr>
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="10">
+                    @if(auth()->user()->isAssociado())
+                        Você ainda não possui trilhas disponíveis.
+                    @else
+                        Nenhuma trilha cadastrada.
+                    @endif
+                </td>
+            </tr>
+        @endforelse
         </tbody>
     </table>
 </div>
