@@ -26,6 +26,13 @@
                 <h1 class="text-2xl font-medium text-slate-600 pb-2">{{ $user->name }}</h1>
                 <p class="text-sm tracking-tight font-light text-slate-400 leading-6">Email: {{ $user->email }}</p>
                 <p class="text-sm tracking-tight font-light text-slate-400 leading-6">CPF: {{ $user->cpf }}</p>
+                @can('delete', $user)
+                    <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="mt-4">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="rounded-md bg-red-500 px-4 py-2 text-white hover:bg-red-600">Excluir</button>
+                    </form>
+                @endcan
             </div>
         </div>
     </div>

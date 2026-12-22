@@ -1,0 +1,335 @@
+{
+  "title": "MASTERIX — Cards, menu lateral e contadores",
+  "date": "2026-12-02",
+  "figma_published": false,
+  "palette": {
+    "ink": "#173D35",
+    "muted": "#67766F",
+    "brand": "#236C51",
+    "hover": "#174D3A",
+    "lime": "#DCECAB",
+    "pale": "#EEF4E8",
+    "paper": "#F7F8F4",
+    "white": "#FFFFFF",
+    "line": "#DDE4DA",
+    "red": "#A33932",
+    "redSoft": "#FFF0ED",
+    "blueSoft": "#EDF1FC",
+    "blue": "#405E9A",
+    "yellow": "#F6EBCB",
+    "yellowInk": "#806226"
+  },
+  "components": [
+    {
+      "id": "H01",
+      "name": "Sidebar Component",
+      "author": "banny",
+      "url": "https://www.creative-tim.com/twcomponents/component/sidebar-component",
+      "version": "2.2.19",
+      "free": true,
+      "adaptation": "Base Sidebar Component, de banny. Desktop: fixed inset-y-0 left-0 w-56; conteúdo com margem lateral equivalente. Remover ícones decorativos opcionais. Mobile: menu com details/summary nativo, sem drawer customizado."
+    },
+    {
+      "id": "H02",
+      "name": "Simple Card with CTA Button for Tailwind CSS",
+      "author": "ale",
+      "url": "https://www.creative-tim.com/twcomponents/component/simple-card-with-cta-button",
+      "version": "3.3.3",
+      "free": true,
+      "adaptation": "Base Simple Card with CTA Button, de ale. Trocar text-blue-gray-900 por text-[#173D35]; cores suaves, botão verde e largura w-full em grid. Repetir o mesmo cartão para trilhas, conteúdos, associados e usuários."
+    },
+    {
+      "id": "H03",
+      "name": "Dashboard statistics cards",
+      "author": "GrishonNganga",
+      "url": "https://www.creative-tim.com/twcomponents/component/dashboard-statistics-cards",
+      "version": "2.0.2",
+      "free": true,
+      "adaptation": "Base Dashboard statistics cards. Manter label e número; remover percentuais, tendências e ícones. Apresentar apenas contagens reais do escopo permitido ao usuário."
+    },
+    {
+      "id": "H04",
+      "name": "Form Create",
+      "author": "HasanMu",
+      "version": "2.0.2",
+      "url": "https://www.creative-tim.com/twcomponents/component/form-create",
+      "adaptation": "Base Form Create já selecionada. Uma coluna, date/select/checkbox/file nativos, o mesmo formulário para criar e editar."
+    },
+    {
+      "id": "H05",
+      "name": "Left Accent Border",
+      "author": "crisnunez1",
+      "version": "2.1.0",
+      "url": "https://www.creative-tim.com/twcomponents/component/left-accent-border-2",
+      "adaptation": "Base Left Accent Border. Sucesso e erro no fluxo da página, com cores suaves; confirmar exclusão usando o diálogo nativo do navegador."
+    },
+    {
+      "id": "H06",
+      "name": "Simple login",
+      "author": "marquartnicolas",
+      "version": "2.0.2",
+      "url": "https://www.creative-tim.com/twcomponents/component/simple-login",
+      "adaptation": "Base Simple login já selecionada. E-mail, senha, botão Entrar; sem cadastro público nem recuperação de senha nesta etapa."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "gestor.trilhas",
+      "label": "Trilhas sob sua gestão",
+      "scope": "Somente responsavel_id do gestor conectado.",
+      "study_query": "Trilhas::where('responsavel_id', $gestorId)->count()"
+    },
+    {
+      "id": "gestor.ativas",
+      "label": "Trilhas ativas",
+      "scope": "Mesmo escopo, com ativo = true. Não implica bloqueio por data.",
+      "study_query": "Trilhas::where('responsavel_id', $gestorId)->where('ativo', true)->count()"
+    },
+    {
+      "id": "gestor.conteudos",
+      "label": "Conteúdos das suas trilhas",
+      "scope": "Contar os conteúdos cujo responsável pela trilha é o gestor conectado.",
+      "study_query": "Conteudos::whereHas('trilha', fn ($q) => $q->where('responsavel_id', $gestorId))->count()"
+    },
+    {
+      "id": "trilha.conteudos",
+      "label": "Quantidade de conteúdos de cada trilha",
+      "scope": "Reaproveitar a contagem carregada com a relação.",
+      "study_query": "Trilhas::where('responsavel_id', $gestorId)->withCount('possuiConteudos')->get()"
+    },
+    {
+      "id": "trilha.associados",
+      "label": "Associados em cada trilha",
+      "scope": "Somente gestor responsável; filtrar o tipo Associado caso necessário.",
+      "study_query": "Trilhas::where('responsavel_id', $gestorId)->withCount('associados')->get()"
+    },
+    {
+      "id": "gestor.associados_unicos",
+      "label": "Associados únicos",
+      "scope": "Uma pessoa em duas trilhas conta uma vez. As participações podem ser maiores.",
+      "study_query": "User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->whereHas('trilhasParticipantes', fn ($q) => $q->where('responsavel_id', $gestorId))->count()"
+    },
+    {
+      "id": "associado.trilhas",
+      "label": "Minhas trilhas",
+      "scope": "Contar somente os vínculos do associado conectado.",
+      "study_query": "$user->trilhasParticipantes()->count()"
+    },
+    {
+      "id": "associado.conteudos",
+      "label": "Conteúdos disponíveis",
+      "scope": "Contar conteúdos de trilhas em que o associado conectado participa.",
+      "study_query": "Conteudos::whereHas('trilha.associados', fn ($q) => $q->where('users.id', $associadoId))->count()"
+    },
+    {
+      "id": "associados.disponiveis",
+      "label": "Disponíveis para adicionar",
+      "scope": "Somente Associados que ainda não pertencem à trilha autorizada.",
+      "study_query": "User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->whereDoesntHave('trilhasParticipantes', fn ($q) => $q->where('trilhas.id', $trilhaId))->count()"
+    },
+    {
+      "id": "usuarios.total",
+      "label": "Usuários por perfil",
+      "scope": "Módulo de usuários conforme o código atual: 8 contas = 6 associados + 2 gestores.",
+      "study_query": "User::count(); User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->count()"
+    },
+    {
+      "id": "usuario.trilhas",
+      "label": "Trilhas vinculadas de um usuário",
+      "scope": "Associado: trilhasParticipantes. Gestor: trilhas com responsavel_id desse usuário.",
+      "study_query": "User::withCount('trilhasParticipantes')->get()"
+    }
+  ],
+  "screens": [
+    {
+      "name": "01 · Entrar",
+      "width": 1440,
+      "height": 900,
+      "role": "Visitante",
+      "metrics": []
+    },
+    {
+      "name": "02 · Início do gestor",
+      "width": 1440,
+      "height": 1140,
+      "role": "Gestor",
+      "metrics": [
+        "gestor.trilhas",
+        "gestor.conteudos",
+        "gestor.associados_unicos"
+      ]
+    },
+    {
+      "name": "03 · Suas trilhas",
+      "width": 1440,
+      "height": 1200,
+      "role": "Gestor",
+      "metrics": [
+        "gestor.trilhas",
+        "gestor.ativas",
+        "gestor.conteudos",
+        "trilha.conteudos",
+        "trilha.associados"
+      ]
+    },
+    {
+      "name": "04 · Minhas trilhas",
+      "width": 1440,
+      "height": 1140,
+      "role": "Associado",
+      "metrics": [
+        "associado.trilhas",
+        "associado.conteudos",
+        "associado.ativas"
+      ]
+    },
+    {
+      "name": "05 · Detalhe da trilha · Gestor",
+      "width": 1440,
+      "height": 1140,
+      "role": "Gestor",
+      "metrics": [
+        "trilha.conteudos",
+        "trilha.associados"
+      ]
+    },
+    {
+      "name": "06 · Detalhe da trilha · Associado",
+      "width": 1440,
+      "height": 1140,
+      "role": "Associado",
+      "metrics": [
+        "trilha.conteudos"
+      ]
+    },
+    {
+      "name": "07 · Criar ou editar trilha",
+      "width": 1440,
+      "height": 1180,
+      "role": "Gestor",
+      "metrics": []
+    },
+    {
+      "name": "08 · Conteúdos",
+      "width": 1440,
+      "height": 1560,
+      "role": "Gestor",
+      "metrics": [
+        "gestor.conteudos",
+        "gestor.videos",
+        "gestor.pdfs"
+      ]
+    },
+    {
+      "name": "09 · Criar ou editar conteúdo",
+      "width": 1440,
+      "height": 1300,
+      "role": "Gestor",
+      "metrics": []
+    },
+    {
+      "name": "10 · Assistir conteúdo",
+      "width": 1440,
+      "height": 1180,
+      "role": "Associado",
+      "metrics": [
+        "trilha.conteudos"
+      ]
+    },
+    {
+      "name": "11 · Associados da trilha",
+      "width": 1440,
+      "height": 1180,
+      "role": "Gestor",
+      "metrics": [
+        "trilha.associados",
+        "trilha.conteudos",
+        "associados.disponiveis"
+      ]
+    },
+    {
+      "name": "12 · Usuários",
+      "width": 1440,
+      "height": 1320,
+      "role": "Gestor",
+      "metrics": [
+        "usuarios.total",
+        "usuarios.associados",
+        "usuarios.gestores",
+        "usuario.trilhas"
+      ]
+    },
+    {
+      "name": "13 · Criar ou editar usuário",
+      "width": 1440,
+      "height": 1260,
+      "role": "Gestor",
+      "metrics": []
+    },
+    {
+      "name": "14 · Dados do usuário",
+      "width": 1440,
+      "height": 1140,
+      "role": "Gestor",
+      "metrics": [
+        "usuario.trilhas"
+      ]
+    },
+    {
+      "name": "15 · Login mobile",
+      "width": 390,
+      "height": 844,
+      "role": "Visitante",
+      "metrics": []
+    },
+    {
+      "name": "16 · Minhas trilhas mobile",
+      "width": 390,
+      "height": 1530,
+      "role": "Associado",
+      "metrics": []
+    },
+    {
+      "name": "17 · Formulário mobile",
+      "width": 390,
+      "height": 1180,
+      "role": "Gestor",
+      "metrics": []
+    },
+    {
+      "name": "18 · Estudo mobile",
+      "width": 390,
+      "height": 1100,
+      "role": "Associado",
+      "metrics": []
+    },
+    {
+      "name": "19 · Menu mobile aberto",
+      "width": 390,
+      "height": 1000,
+      "role": "Associado",
+      "metrics": []
+    },
+    {
+      "name": "20 · Estados de interface",
+      "width": 1440,
+      "height": 1140,
+      "role": "Gestor",
+      "metrics": []
+    },
+    {
+      "name": "21 · Início do associado",
+      "width": 1440,
+      "height": 1140,
+      "role": "Associado",
+      "metrics": [
+        "associado.trilhas",
+        "associado.conteudos"
+      ]
+    }
+  ],
+  "note": "Design apenas. Nenhum arquivo da aplicação foi alterado. Consultas são referências de estudo; sem teste de integração.",
+  "eloquent_reference": "https://laravel.com/docs/13.x/eloquent-relationships#counting-related-models",
+  "interactive_preview": "revisao-masterix.html",
+  "figma_publication_note": "Limite de chamadas da integração no plano Starter; esta revisão ainda não foi publicada no Figma."
+}

@@ -5,9 +5,7 @@
 
 <div>
     <div class="flex items-center justify-between bg-black text-white">
-        <a href="{{ route('home.index') }}" class="text-[25px] font-extrabold bg-black text-white  hover:text-yellow-400">
-            Voltar
-        </a>
+        
         <h1 class="text-[54px] font-extrabold bg-black text-white text-center">
             @if(auth()->user()->isAssociado())
                 Minhas trilhas

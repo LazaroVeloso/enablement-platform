@@ -7,7 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TrilhasController;
 use App\Http\Controllers\ConteudosController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\TrilhaAssociadoController;
 
 Route::get('/', function () {
     return Auth::check()
@@ -42,6 +42,11 @@ Route::middleware(['auth', 'tipo:gestor'])->group(function () {
     Route::post('/conteudos', [ConteudosController::class, 'store'])->name('conteudos.store');
     Route::put('/conteudos/{conteudo}', [ConteudosController::class, 'update'])->name('conteudos.update');
     Route::delete('/conteudos/{conteudo}', [ConteudosController::class, 'destroy'])->name('conteudos.destroy');
+
+    Route::get('/trilhas/{trilha}/associados', [TrilhaAssociadoController::class, 'index'])->name('trilhas.associados.index');
+    Route::post('/trilhas/{trilha}/associados', [TrilhaAssociadoController::class, 'store'])->name('trilhas.associados.store');
+    Route::delete('/trilhas/{trilha}/associados/{associado}', [TrilhaAssociadoController::class, 'destroy'])->name('trilhas.associados.destroy');
+
 });
 
 

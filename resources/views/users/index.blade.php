@@ -37,15 +37,17 @@
                 <td class="border-6">{{$user->email}}</td>      
                 <td class="border-6">{{$user->password}}</td>            
                 <td class="border-6">{{$user->cpf}}</td>            
-                <td class="border-6">{{$user->tipo}}</td>            
+                <td class="border-6">{{$user->tipo->nome}}</td>
                 <td class="border-2 bg-gray-400 hover:bg-[#00FF00]"> <a href="{{ route('users.show', $user->id) }}">Ver</a></td>
                 <td class="border-2 bg-gray-400 hover:bg-yellow-500"> <a href="{{ route('users.edit', $user->id) }}">Editar</a></td>
-                <td class="border-2 bg-gray-400 hover:bg-red-500">
-                    <form action="{{ route('users.destroy', $user->id) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Excluir</button>
-                    </form>
+                <td class="border-2">
+                    @can('delete', $user)
+                        <form action="{{ route('users.destroy', $user->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full bg-gray-400 hover:bg-red-500">Excluir</button>
+                        </form>
+                    @endcan
                 </td>
 
             </tr>
@@ -56,7 +58,6 @@
     <div class="flex flex-row overflow-x-scroll gap-4 bg-slate-300 border-2 mt-8 p-4">
     @foreach($users as $user)
     <div class="flex w-96 flex-col justify-center bg-white rounded-2xl shadow-xl shadow-slate-300/60">
-        <!-- img -->
         <div class="relative w-96">
            <img class="aspect-video w-96 rounded-t-2xl object-cover object-center" src="{{ $user->image ? asset('img/users/' . $user->image) : asset('img/users/default-user.jpg') }}" />
             <a href="{{ route('users.edit', $user->id) }}" class="absolute top-2 right-2 h-8 w-8 flex items-center justify-center bg-gray-400 hover:bg-yellow-500 border-2 rounded-md">
@@ -65,9 +66,8 @@
                 </svg>
             </a>
         </div>
-        <!-- text information -->
         <div class="p-4">
-            <small class="text-blue-400 text-xs">Tipo: {{ $user->tipo }}</small>
+            <small class="text-blue-400 text-xs">Tipo: {{ $user->tipo->nome }}</small>
             <h1 class="text-2xl font-medium text-slate-600 pb-2">{{ $user->name }}</h1>
             <p class="text-sm tracking-tight font-light text-slate-400 leading-6">Email: {{ $user->email }}</p>
             <p class="text-sm tracking-tight font-light text-slate-400 leading-6">CPF: {{ $user->cpf }}</p>

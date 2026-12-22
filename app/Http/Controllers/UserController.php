@@ -13,9 +13,7 @@ class UserController extends Controller
 {
     
     public function index() {
-        $users =  User::join('tipos', 'tipos.id', '=','tipos_id')
-        ->select('users.*', 'tipos.nome as tipo')
-        ->get();
+        $users = User::with('tipo')->get();
         //@dd($users);
         return view('users.index', ['users' => $users]);
     }
@@ -120,14 +118,19 @@ class UserController extends Controller
     // DELETE
     public function destroy(User $user) {
 
-        if($user->image && $user->image !== 'default-user.jog') {
+        Gate::authorize('delete', $user);
+
+        DB::transaction(function () use ($user) {
+            $user->trilhasParticipantes()->detach();
+            $user->delete();
+        });
+
+        if($user->image && $user->image !== 'default-user.jpg') {
             $ultimaImagemCaminho = public_path('img/users/' . $user->image);
             if(file_exists($ultimaImagemCaminho)) {
                 unlink($ultimaImagemCaminho);
             }
         }
-
-        $user->delete();
 
         return redirect()->route('users.index')->with('success', 'Usuário removido! ');
     }

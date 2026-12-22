@@ -1,0 +1,12 @@
+﻿ID,Informação na tela,Escopo,Consulta para estudo
+gestor.trilhas,Trilhas sob sua gestão,Somente responsavel_id do gestor conectado.,"Trilhas::where('responsavel_id', $gestorId)->count()"
+gestor.ativas,Trilhas ativas,"Mesmo escopo, com ativo = true. Não implica bloqueio por data.","Trilhas::where('responsavel_id', $gestorId)->where('ativo', true)->count()"
+gestor.conteudos,Conteúdos das suas trilhas,Contar os conteúdos cujo responsável pela trilha é o gestor conectado.,"Conteudos::whereHas('trilha', fn ($q) => $q->where('responsavel_id', $gestorId))->count()"
+trilha.conteudos,Quantidade de conteúdos de cada trilha,Reaproveitar a contagem carregada com a relação.,"Trilhas::where('responsavel_id', $gestorId)->withCount('possuiConteudos')->get()"
+trilha.associados,Associados em cada trilha,Somente gestor responsável; filtrar o tipo Associado caso necessário.,"Trilhas::where('responsavel_id', $gestorId)->withCount('associados')->get()"
+gestor.associados_unicos,Associados únicos,Uma pessoa em duas trilhas conta uma vez. As participações podem ser maiores.,"User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->whereHas('trilhasParticipantes', fn ($q) => $q->where('responsavel_id', $gestorId))->count()"
+associado.trilhas,Minhas trilhas,Contar somente os vínculos do associado conectado.,$user->trilhasParticipantes()->count()
+associado.conteudos,Conteúdos disponíveis,Contar conteúdos de trilhas em que o associado conectado participa.,"Conteudos::whereHas('trilha.associados', fn ($q) => $q->where('users.id', $associadoId))->count()"
+associados.disponiveis,Disponíveis para adicionar,Somente Associados que ainda não pertencem à trilha autorizada.,"User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->whereDoesntHave('trilhasParticipantes', fn ($q) => $q->where('trilhas.id', $trilhaId))->count()"
+usuarios.total,Usuários por perfil,Módulo de usuários conforme o código atual: 8 contas = 6 associados + 2 gestores.,"User::count(); User::whereHas('tipo', fn ($q) => $q->where('nome', 'associado'))->count()"
+usuario.trilhas,Trilhas vinculadas de um usuário,Associado: trilhasParticipantes. Gestor: trilhas com responsavel_id desse usuário.,User::withCount('trilhasParticipantes')->get()

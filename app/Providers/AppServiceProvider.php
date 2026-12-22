@@ -6,8 +6,10 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Trilhas;
 use App\Models\Conteudos;
+use App\Models\User;
 use App\Policies\TrilhasPolicy;
 use App\Policies\ConteudosPolicy;
+use App\Policies\UserPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,5 +29,6 @@ class AppServiceProvider extends ServiceProvider
     {
       Gate::policy(Trilhas::class, TrilhasPolicy::class);
       Gate::policy(Conteudos::class, ConteudosPolicy::class);
+      Gate::policy(User::class, UserPolicy::class);
     }
 }

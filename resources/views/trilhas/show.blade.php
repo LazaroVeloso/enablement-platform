@@ -14,6 +14,7 @@
         @can('update', $trilha)
         <a class="border-2 bg-gray-400 hover:bg-yellow-500 w-15 h-8 rounded-3xl text-center my-8 ml-2" href="{{ route('trilhas.edit', $trilha->id) }}">Editar</a>
         @endcan
+
     </div>
 
     <div class="flex flex-col gap-4">
@@ -46,6 +47,11 @@
                     <p>Responsavel: {{ $trilha->responsavel->name }}</p>
                 </div>
             </div>
+            @can('gerenciarAssociados', $trilha)
+            <div>
+                <a href="{{ route('trilhas.associados.index', $trilha->id) }}" class="rounded-xl hover:bg-green-300 border-2 p-2 bg-gray-300"> Associados</a>
+            </div>
+            @endcan
         </div>
 
         

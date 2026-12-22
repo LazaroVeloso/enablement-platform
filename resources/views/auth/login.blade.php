@@ -1,39 +1,44 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Login')
 
 @section('content')
-<div class="grid min-h-screen place-items-center">
-    <div class="w-11/12 p-12 bg-white sm:w-8/12 md:w-1/2 lg:w-5/12">
-        <h1 class="text-xl font-semibold">Entrar</h1>
 
-        @if ($errors->any())
-            <div class="mt-4 text-red-600 text-sm">
-                {{ $errors->first('email') }}
-            </div>
-        @endif
 
-        <form class="mt-6" action="{{ route('login.store') }}" method="POST">
-            @csrf
+<div class="min-h-screen flex flex-col justify-center items-center bg-green-50">
 
-            <label for="email" class="block text-xs font-semibold text-gray-600 uppercase">E-mail</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}"
-                class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner"
-                required autofocus />
+  <div class="w-full max-w-md px-4 ">
 
-            <label for="password" class="block mt-4 text-xs font-semibold text-gray-600 uppercase">Senha</label>
-            <input id="password" type="password" name="password"
-                class="block w-full p-3 mt-2 text-gray-700 bg-gray-200 appearance-none focus:outline-none focus:bg-gray-300 focus:shadow-inner"
-                required />
+    <h1 class="font-bold text-center text-3xl mb-5">Plataforma de Treinamento</h1>
 
-            <button type="submit"
-                class="w-full py-3 mt-6 font-medium tracking-widest text-white uppercase bg-black shadow-lg focus:outline-none hover:bg-gray-900 hover:shadow-none">
-                Entrar
-            </button>
-        </form>
-    </div>
+    @if ($errors->any())
+        <div class="mt-4 text-red-600 text-sm">
+            {{ $errors->first('email') }}
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('login.store') }}" class="rounded-2xl bg-white shadow-xl w-full px-10 py-7">
+      @csrf
+      <div class="mb-5">
+        <h2 class="font-semibold text-2xl text-gray-700 mb-1">Entrar</h2>
+        <p class="ont-semibold text-sm text-gray-600">Acesse suas trilhas de aprendizagem</p>
+      </div>
+      <label for="email" class="block font-semibold text-sm text-gray-600">E-mail</label>
+      <input id="email" type="email" name="email" value="{{ old('email') }}" class="px-3 py-2 rounded-lg text-sm border block w-full mb-4 focus:outline-none focus:ring-1 focus:ring-green-100">
+
+      <label for="password" class="block font-semibold text-sm text-gray-600">Senha</label>
+      <input id="password" type="password" name="password" class="px-3 py-2 rounded-lg text-sm border block w-full mb-5 focus:outline-none focus:ring-1 focus:ring-green-100">
+
+      <button type="submit" class="transition duration-200 rounded-lg bg-green-400 hover:bg-green-600 focus:bg-green-700 focus:shadow-sm focus:ring-4 focus:ring-green-500 focus:ring-opacity-50 w-full py-1.5 text-white font-semibold">
+        <span class="inline-block mr-2">Login</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4 inline-block">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </button>
+    </form>
+
+  </div>
+
 </div>
-
-
 
 @endsection

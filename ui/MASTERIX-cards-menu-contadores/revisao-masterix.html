@@ -1,0 +1,242 @@
+<div id="masterix-review">
+  <div class="viz-controls">
+    <label class="form-label">Tela
+      <select class="form-select" id="masterix-screen" aria-label="Tela da proposta">
+        <option value="home">Início do gestor</option><option value="trails">Suas trilhas</option><option value="my-trails">Minhas trilhas</option><option value="trail">Detalhe da trilha · Gestor</option><option value="my-trail">Detalhe da trilha · Associado</option><option value="trail-form">Criar ou editar trilha</option><option value="contents">Conteúdos</option><option value="content-form">Criar ou editar conteúdo</option><option value="study">Assistir conteúdo</option><option value="members">Associados da trilha</option><option value="users">Usuários</option><option value="user-form">Criar ou editar usuário</option><option value="profile">Dados do usuário</option><option value="login">Entrar</option><option value="mobile-login">Login mobile</option><option value="mobile-trails">Minhas trilhas mobile</option><option value="mobile-form">Formulário mobile</option><option value="mobile-study">Estudo mobile</option><option value="mobile-menu">Menu mobile aberto</option><option value="states">Estados de interface</option><option value="my-home">Início do associado</option>
+      </select>
+    </label>
+  </div>
+  <div class="mx-stage" aria-label="Proposta visual MASTERIX">
+    <div class="mx-app">
+      <aside class="mx-sidebar" aria-label="Menu lateral">
+        <strong class="mx-logo">masterix</strong><span class="mx-eyebrow mx-space-label">ESPAÇO DE GESTÃO</span>
+        <nav class="mx-navigation" aria-label="Navegação principal"></nav>
+        <div class="mx-account"><strong class="mx-name">Lucas Costa</strong><span class="mx-role">Gestor</span><button type="button" data-go="login">Sair</button></div>
+      </aside>
+      <div class="mx-workspace">
+        <header class="mx-header"><span class="mx-section">Gestão</span><span class="mx-org">MASTERIX / Organização</span><details class="mx-mobile-menu"><summary>Menu</summary><nav aria-label="Navegação mobile"></nav></details></header>
+        <main class="mx-main" aria-live="polite"></main>
+      </div>
+    </div>
+  </div>
+  <details class="mx-references"><summary>Componentes usados como base</summary><a href="https://www.creative-tim.com/twcomponents/component/sidebar-component" target="_blank" rel="noreferrer">Menu lateral · banny</a><a href="https://www.creative-tim.com/twcomponents/component/simple-card-with-cta-button" target="_blank" rel="noreferrer">Card com ação · ale</a><a href="https://www.creative-tim.com/twcomponents/component/dashboard-statistics-cards" target="_blank" rel="noreferrer">Contadores · GrishonNganga</a><a href="https://www.creative-tim.com/twcomponents/component/form-create" target="_blank" rel="noreferrer">Formulários · HasanMu</a></details>
+  <dialog class="mx-dialog" aria-labelledby="masterix-confirm-title"><h3 id="masterix-confirm-title">Confirmar exclusão?</h3><p class="mx-confirm-message"></p><div class="mx-actions"><button type="button" class="mx-button mx-secondary" data-close>Cancelar</button><button type="button" class="mx-button" data-confirm>Confirmar</button></div></dialog>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+#masterix-review .mx-stage,#masterix-review .mx-dialog{--mx-ink:#173D35;--mx-muted:#67766F;--mx-brand:#236C51;--mx-hover:#174D3A;--mx-lime:#DCECAB;--mx-pale:#EEF4E8;--mx-paper:#F7F8F4;--mx-white:#FFFFFF;--mx-line:#DDE4DA;--mx-red:#A33932;--mx-red-soft:#FFF0ED;--mx-blue-soft:#EDF1FC;--mx-blue:#405E9A;--mx-sand:#F6EBCB;--mx-sand-ink:#806226;color-scheme:light;font-family:'Instrument Sans',Arial,sans-serif;color:var(--mx-ink);font-size:14px;line-height:1.5}
+#masterix-review .mx-stage{margin-top:16px;background:var(--mx-paper);isolation:isolate}
+#masterix-review .mx-stage *{box-sizing:border-box}
+#masterix-review .mx-stage h1,#masterix-review .mx-stage h2,#masterix-review .mx-stage h3,#masterix-review .mx-stage p{margin:0}
+#masterix-review .mx-stage button,#masterix-review .mx-stage input,#masterix-review .mx-stage select,#masterix-review .mx-stage textarea,#masterix-review .mx-dialog button{font:inherit}
+#masterix-review .mx-app{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:start;min-height:850px}
+#masterix-review .mx-sidebar{padding:28px 20px;background:var(--mx-white);position:sticky;top:0;display:flex;flex-direction:column;min-height:850px;align-self:stretch}
+#masterix-review .mx-logo{font-size:26px;letter-spacing:-.6px;line-height:1.2}
+#masterix-review .mx-eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+#masterix-review .mx-space-label{font-size:9px;font-weight:400;color:var(--mx-muted);margin-top:20px}
+#masterix-review .mx-navigation{display:grid;gap:8px;margin-top:32px}
+#masterix-review .mx-stage button{cursor:inherit}
+#masterix-review .mx-navigation button,#masterix-review .mx-account button,#masterix-review .mx-mobile-menu button{border:0;background:transparent;text-align:left;color:var(--mx-muted);padding:14px 12px;border-radius:8px;font-weight:600;min-height:44px}
+#masterix-review .mx-navigation button[aria-current="page"]{background:var(--mx-pale);color:var(--mx-brand)}
+#masterix-review .mx-account{margin-top:auto;padding-top:26px;display:grid;gap:8px;border-top:1px solid var(--mx-line)}
+#masterix-review .mx-role{color:var(--mx-muted);font-size:12px}
+#masterix-review .mx-account button{color:var(--mx-brand);padding-left:0;margin-top:10px}
+#masterix-review .mx-workspace{min-width:0}
+#masterix-review .mx-header{background:var(--mx-white);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;color:var(--mx-muted)}
+#masterix-review .mx-org{font-size:11px}
+#masterix-review .mx-mobile-menu{display:none}
+#masterix-review .mx-main{padding:36px 28px 52px}
+#masterix-review .mx-title-row{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:30px}
+#masterix-review .mx-stage h1{font-size:30px;letter-spacing:-.7px;font-weight:600;line-height:1.2}
+#masterix-review .mx-stage h2{font-size:23px;font-weight:600;letter-spacing:-.3px}
+#masterix-review .mx-stage h3{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.2px}
+#masterix-review .mx-subtitle{margin-top:12px!important;color:var(--mx-muted);font-size:15px}
+#masterix-review .mx-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border:1px solid var(--mx-brand);border-radius:8px;background:var(--mx-brand);color:var(--mx-white);font-weight:600;white-space:nowrap;text-decoration:none}
+#masterix-review .mx-button:hover{background:var(--mx-hover);border-color:var(--mx-hover)}
+#masterix-review .mx-button.mx-secondary{background:var(--mx-white);color:var(--mx-ink);border-color:var(--mx-line)}
+#masterix-review .mx-link{border:0;background:transparent;padding:8px 0;color:var(--mx-brand);font-weight:600;text-align:left;min-height:44px}
+#masterix-review .mx-link.mx-danger{color:var(--mx-red)}
+#masterix-review .mx-back{margin:0 0 16px}
+#masterix-review .mx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+#masterix-review .mx-stat{background:var(--mx-white);border:1px solid var(--mx-line);border-radius:12px;padding:16px 18px 16px 24px;position:relative;display:flex;flex-direction:column;align-items:start;gap:3px}
+#masterix-review .mx-stat:before{content:'';position:absolute;left:12px;top:20px;bottom:20px;width:4px;border-radius:3px;background:var(--mx-pale)}
+#masterix-review .mx-stat:nth-child(2):before{background:var(--mx-blue-soft)}
+#masterix-review .mx-stat:nth-child(3):before{background:var(--mx-sand)}
+#masterix-review .mx-stat-label{color:var(--mx-muted);font-weight:600;font-size:12px}
+#masterix-review .mx-stat strong{font-size:30px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+#masterix-review .mx-stat small{font-size:11px;color:var(--mx-muted);margin-top:4px}
+#masterix-review .mx-hero{padding:26px;background:var(--mx-pale);border-radius:16px;margin-bottom:30px}
+#masterix-review .mx-hero h2{font-size:26px}
+#masterix-review .mx-hero p{margin-top:14px;color:var(--mx-muted)}
+#masterix-review .mx-heading{margin-bottom:20px!important}
+#masterix-review .mx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#masterix-review .mx-card{background:var(--mx-white);border:1px solid var(--mx-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-width:0}
+#masterix-review .mx-card h3{margin:18px 0 16px;min-height:52px;overflow-wrap:anywhere}
+#masterix-review .mx-card p{color:var(--mx-muted);font-size:13px;min-height:58px;overflow-wrap:anywhere}
+#masterix-review .mx-band{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--mx-pale);color:var(--mx-brand);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:600}
+#masterix-review .mx-card.mx-blue .mx-band{background:var(--mx-blue-soft);color:var(--mx-blue)}
+#masterix-review .mx-card.mx-sand .mx-band{background:var(--mx-sand);color:var(--mx-sand-ink)}
+#masterix-review .mx-card hr{border:0;border-top:1px solid var(--mx-line);margin:16px 0}
+#masterix-review .mx-card-count{font-size:12px;font-weight:600}
+#masterix-review .mx-card-date{font-size:11px;color:var(--mx-muted);margin-top:10px}
+#masterix-review .mx-card .mx-link{margin-top:16px}
+#masterix-review .mx-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#masterix-review .mx-card .mx-actions{justify-content:space-between;gap:8px;margin-top:auto}
+#masterix-review .mx-card .mx-actions .mx-link{font-size:12px}
+#masterix-review .mx-detail{margin-bottom:28px}
+#masterix-review .mx-detail p{color:var(--mx-ink);font-size:17px;margin:0 0 22px}
+#masterix-review .mx-detail-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mx-muted);margin-top:12px}
+#masterix-review .mx-detail strong{font-size:13px}
+#masterix-review .mx-trail-actions{margin:0 0 30px}
+#masterix-review .mx-lessons{display:grid;gap:14px;margin-top:20px}
+#masterix-review .mx-lesson{display:flex;align-items:center;gap:20px;background:var(--mx-white);border:1px solid var(--mx-line);border-radius:12px;padding:18px}
+#masterix-review .mx-lesson-number{background:var(--mx-pale);color:var(--mx-brand);padding:12px;border-radius:8px;font-weight:600}
+#masterix-review .mx-lesson h3{font-size:16px}
+#masterix-review .mx-lesson p{font-size:12px;color:var(--mx-muted);margin-top:6px}
+#masterix-review .mx-lesson .mx-link{margin-left:auto;font-size:12px}
+#masterix-review .mx-form-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:20px;align-items:start}
+#masterix-review .mx-form-layout>.mx-stats{grid-template-columns:1fr}
+#masterix-review .mx-form{background:var(--mx-white);border:1px solid var(--mx-line);border-radius:16px;padding:28px;display:grid;gap:22px;min-width:0}
+#masterix-review .mx-field{display:grid;gap:9px;font-size:13px;font-weight:600;min-width:0}
+#masterix-review .mx-field input,#masterix-review .mx-field textarea,#masterix-review .mx-field select{width:100%;min-width:0;min-height:44px;border:1px solid var(--mx-line);border-radius:8px;background:var(--mx-white);color:var(--mx-ink);padding:11px 12px;font-weight:400}
+#masterix-review .mx-field input::placeholder,#masterix-review .mx-field textarea::placeholder{color:var(--mx-muted)}
+#masterix-review .mx-field textarea{resize:vertical;min-height:100px}
+#masterix-review .mx-field small{font-size:11px;font-weight:400;color:var(--mx-muted)}
+#masterix-review .mx-check{display:flex;align-items:center;gap:10px;font-size:13px}
+#masterix-review .mx-check input{width:18px;height:18px;accent-color:var(--mx-brand)}
+#masterix-review .mx-form-footer{border-top:1px solid var(--mx-line);padding-top:22px}
+#masterix-review .mx-aside{background:var(--mx-pale);border-radius:16px;padding:22px}
+#masterix-review .mx-aside h3{font-size:17px;margin-bottom:15px}
+#masterix-review .mx-aside p{color:var(--mx-muted);font-size:13px}
+#masterix-review .mx-player{aspect-ratio:16/9;background:var(--mx-ink);color:var(--mx-white);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:36px;margin-bottom:22px;gap:22px}
+#masterix-review .mx-player h2{color:var(--mx-white);font-size:32px}
+#masterix-review .mx-player time{font-size:12px}
+#masterix-review .mx-description{background:var(--mx-white);border:1px solid var(--mx-line);border-radius:16px;padding:26px;display:grid;gap:20px}
+#masterix-review .mx-description small{color:var(--mx-muted)}
+#masterix-review .mx-add-member{margin-bottom:30px;padding:22px;background:var(--mx-white);border:1px solid var(--mx-line);border-radius:16px;display:flex;align-items:end;gap:18px}
+#masterix-review .mx-add-member .mx-field{flex:1}
+#masterix-review .mx-people .mx-card h3{min-height:0;margin-top:12px}
+#masterix-review .mx-people .mx-card p{min-height:0;margin-bottom:18px}
+#masterix-review .mx-profile{display:grid;gap:22px}
+#masterix-review .mx-profile dt{font-size:12px;color:var(--mx-muted);font-weight:600}
+#masterix-review .mx-profile dd{margin:5px 0 0;font-size:17px}
+#masterix-review .mx-notice{padding:20px;background:var(--mx-pale);border-left:4px solid var(--mx-brand);border-radius:8px;margin-bottom:24px}
+#masterix-review .mx-notice p{margin-top:8px}
+#masterix-review .mx-notice.mx-error{background:var(--mx-red-soft);color:var(--mx-red);border-color:var(--mx-red)}
+#masterix-review .mx-empty{background:var(--mx-white);border:1px solid var(--mx-line);border-radius:16px;padding:32px;margin-bottom:24px}
+#masterix-review .mx-empty p{color:var(--mx-muted);margin-top:14px}
+#masterix-review .mx-login{display:grid;max-width:440px;margin:48px auto 80px;gap:32px}
+#masterix-review .mx-login>.mx-logo{text-align:center;font-size:32px}
+#masterix-review .mx-login h1{font-size:28px}
+#masterix-review .mx-login p{color:var(--mx-muted);font-size:13px}
+#masterix-review .mx-stage.mx-login-stage .mx-app{display:block;min-height:740px}
+#masterix-review .mx-stage.mx-login-stage .mx-sidebar,#masterix-review .mx-stage.mx-login-stage .mx-header{display:none}
+#masterix-review .mx-stage.mx-mobile{max-width:390px;margin:16px auto 0}
+#masterix-review .mx-mobile .mx-app{display:block;min-height:800px}
+#masterix-review .mx-mobile .mx-sidebar{display:none}
+#masterix-review .mx-mobile .mx-header{padding:20px 24px;flex-wrap:wrap}
+#masterix-review .mx-mobile .mx-section{font-size:24px;font-weight:600;color:var(--mx-ink)}
+#masterix-review .mx-mobile .mx-org{display:none}
+#masterix-review .mx-mobile .mx-mobile-menu{display:block}
+#masterix-review .mx-mobile-menu summary{color:var(--mx-brand);font-weight:600;min-height:44px;display:flex;align-items:center}
+#masterix-review .mx-mobile-menu[open]{width:100%}
+#masterix-review .mx-mobile-menu nav{display:grid;gap:8px;padding-top:12px}
+#masterix-review .mx-mobile .mx-main{padding:28px 24px}
+#masterix-review .mx-mobile .mx-stats,#masterix-review .mx-mobile .mx-cards,#masterix-review .mx-mobile .mx-form-layout{grid-template-columns:1fr}
+#masterix-review .mx-mobile .mx-title-row{flex-wrap:wrap}
+#masterix-review .mx-mobile .mx-aside{display:none}
+#masterix-review .mx-mobile .mx-form{padding:22px}
+#masterix-review .mx-mobile .mx-form-footer .mx-actions{display:grid}
+#masterix-review .mx-mobile .mx-player{padding:24px}
+#masterix-review .mx-mobile .mx-player h2{font-size:24px}
+#masterix-review .mx-references{margin-top:20px}
+#masterix-review .mx-references a{display:block;margin-top:10px}
+#masterix-review .mx-dialog{border:1px solid var(--mx-line);border-radius:16px;padding:28px;background:var(--mx-white);max-width:min(460px,calc(100% - 32px))}
+#masterix-review .mx-dialog::backdrop{background:rgba(23,61,53,.24)}
+#masterix-review .mx-dialog h3{font-size:22px;margin:0 0 16px}
+#masterix-review .mx-dialog p{margin-bottom:24px;color:var(--mx-muted)}
+@media(max-width:920px){#masterix-review .mx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#masterix-review .mx-stats{gap:12px}#masterix-review .mx-app{grid-template-columns:160px minmax(0,1fr)}#masterix-review .mx-main{padding:28px 22px}#masterix-review .mx-form-layout{grid-template-columns:1fr}#masterix-review .mx-aside{display:none}}
+@media(max-width:640px){#masterix-review .mx-app{display:block;min-height:750px}#masterix-review .mx-sidebar{display:none}#masterix-review .mx-header{flex-wrap:wrap;padding:18px 22px}#masterix-review .mx-header .mx-section{font-size:24px;font-weight:600;color:var(--mx-ink)}#masterix-review .mx-org{display:none}#masterix-review .mx-mobile-menu{display:block}#masterix-review .mx-cards,#masterix-review .mx-stats{grid-template-columns:1fr}#masterix-review .mx-title-row{flex-wrap:wrap}#masterix-review .mx-stage h1{font-size:27px}#masterix-review .mx-form{padding:22px}#masterix-review .mx-add-member{flex-direction:column;align-items:stretch}#masterix-review .mx-lesson{flex-wrap:wrap;gap:12px}#masterix-review .mx-lesson .mx-link{margin-left:0;width:100%}#masterix-review .mx-player{padding:22px}#masterix-review .mx-player h2{font-size:25px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('masterix-review');
+const picker=root.querySelector('#masterix-screen');
+const stage=root.querySelector('.mx-stage');
+const main=root.querySelector('.mx-main');
+const dialog=root.querySelector('.mx-dialog');
+const trails=[['Fundamentos de liderança','Desenvolva habilidades para liderar pessoas com confiança.',4,3,'Ativa'],['Comunicação no dia a dia','Pratique uma comunicação mais clara e colaborativa.',3,3,'Ativa'],['Cultura e colaboração','Conheça os princípios que guiam nosso jeito de trabalhar.',3,3,'Ativa'],['Boas-vindas à organização','Os primeiros passos para conhecer nossa organização.',2,0,'Inativa']];
+const people=[['Ana Souza','ana.souza@exemplo.com',3],['Bruno Martins','bruno.martins@exemplo.com',2],['Camila Lima','camila.lima@exemplo.com',1],['Daniela Rocha','daniela.rocha@exemplo.com',1],['Eduardo Alves','eduardo.alves@exemplo.com',1],['Fernanda Melo','fernanda.melo@exemplo.com',1],['Lucas Costa','lucas.costa@exemplo.com',4],['Marta Oliveira','marta.oliveira@exemplo.com',0]];
+const lessons=[['O papel de quem lidera','Vídeo'],['Escuta ativa na prática','Vídeo'],['Guia de feedback','PDF'],['Conversas que desenvolvem','Vídeo']];
+const allLessons=[...lessons.map((v,i)=>[...v,0,i+1]),...['Comunicação com clareza','Guia de comunicação','Conversas colaborativas'].map((v,i)=>[v,i===1?'PDF':'Vídeo',1,i+1]),...['Cultura na prática','Nossos princípios','Colaboração em equipe'].map((v,i)=>[v,i===1?'PDF':'Vídeo',2,i+1]),...['Conheça a organização','Primeiros passos'].map((v,i)=>[v,'Vídeo',3,i+1])];
+let view='home',editing=false,message='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(label,to,secondary=false)=>`<button type="button" class="mx-button${secondary?' mx-secondary':''}" data-go="${to}">${label}</button>`;
+const link=(label,to,danger=false)=>`<button type="button" class="mx-link${danger?' mx-danger':''}" data-go="${to}">${label}</button>`;
+const del=(label='Excluir',kind='item')=>`<button type="button" class="mx-link mx-danger" data-delete="${kind}">${label}</button>`;
+const stats=items=>`<div class="mx-stats">${items.map(([label,n,detail])=>`<div class="mx-stat"><span class="mx-stat-label">${label}</span><strong>${n}</strong><small>${detail}</small></div>`).join('')}</div>`;
+const title=(name,sub='',action='',back='')=>`${back?`<div class="mx-back">${link('Voltar',back)}</div>`:''}<div class="mx-title-row"><div><h1>${name}</h1>${sub?`<p class="mx-subtitle">${sub}</p>`:''}</div>${action}</div>`;
+const trailCards=(associate=false,limited=false)=>`<div class="mx-cards">${trails.slice(0,associate||limited?3:4).map((t,i)=>`<article class="mx-card ${['','mx-blue','mx-sand',''][i]}"><div class="mx-band"><span>TRILHA 0${i+1}</span><span>${t[4]}</span></div><h3>${t[0]}</h3><p>${t[1]}</p><hr><span class="mx-card-count">${t[2]} conteúdos · ${associate?'Lucas Costa':t[3]+' associados'}</span><span class="mx-card-date">${i===3?'10 out — 31 out':'01 nov — 20 dez'} 2026</span>${link('Abrir trilha',associate?'my-trail':'trail')}</article>`).join('')}</div>`;
+const field=(label,type='text',placeholder='',help='',value='')=>`<label class="mx-field">${label}${type==='textarea'?`<textarea placeholder="${esc(placeholder)}" maxlength="255">${esc(value)}</textarea>`:type==='select'?`<select>${placeholder.split('|').map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:`<input type="${type}" placeholder="${esc(placeholder)}" ${value?`value="${esc(value)}"`:''} ${label.includes('*')?'required':''}>`}${help?`<small>${help}</small>`:''}</label>`;
+const notice=(heading,body,error=false)=>`<div class="mx-notice${error?' mx-error':''}" role="${error?'alert':'status'}"><strong>${heading}</strong><p>${body}</p></div>`;
+function form(type){
+let name,fields,context,back;
+if(type==='trail'){
+name=editing?'Editar trilha':'Nova trilha';back='trails';context='Os conteúdos e associados podem ser adicionados após o cadastro da trilha.';
+fields=field('Título *','text','Ex.: Fundamentos de liderança','',editing?trails[0][0]:'')+field('Descrição *','textarea','Descreva o objetivo da trilha.','Até 255 caracteres.',editing?trails[0][1]:'')+field('Data de início *','date')+field('Data de fim *','date')+`<label class="mx-check"><input type="checkbox">Trilha ativa</label><small class="mx-role">Responsável: Lucas Costa</small>`;
+}else if(type==='content'){
+name=editing?'Editar conteúdo':'Novo conteúdo';back='contents';context='Use a sequência para orientar o estudo. O material ficará disponível aos membros da trilha.';
+fields=field('Título *','text','Ex.: O papel de quem lidera','',editing?lessons[0][0]:'')+field('Descrição','textarea','Apresente o assunto do material.','Opcional.')+field('Trilha *','select',trails.map(t=>t[0]).join('|'),'Somente trilhas sob sua responsabilidade.')+field('Sequência *','number','1')+field('Formato *','select','Vídeo|PDF')+field('Link *','url','https://...');
+}else{
+name=editing?'Editar usuário':'Novo usuário';back='users';context='Associe o perfil correto. A foto usa o seletor nativo de arquivo.';
+fields=field('Nome completo *','text','Ex.: Ana Souza','',editing?'Ana Souza':'')+field('E-mail *','email','nome@organizacao.com','',editing?people[0][1]:'')+field('CPF *','text','000.000.000-00')+field('Perfil *','select','Associado|Gestor')+field(editing?'Senha':'Senha *','password','Defina uma senha',editing?'Vazio mantém a senha atual.':'')+field('Foto de perfil','file','','Opcional.');
+}
+return title(name,'','',back)+`<div class="mx-form-layout"><form class="mx-form" data-submit="${back}">${fields}<div class="mx-form-footer"><div class="mx-actions"><button class="mx-button" type="submit">Salvar</button>${btn('Cancelar',back,true)}</div></div></form><aside class="mx-aside"><h3>Um passo de cada vez</h3><p>${context}</p></aside></div>`;
+}
+function body(key,associate){
+switch(key){
+case 'home':case 'my-home':return title(associate?'Olá, Ana. Vamos aprender?':'Olá, Lucas.',associate?'Um novo aprendizado começa no próximo conteúdo.':'Conhecimento organizado, pessoas conectadas.')+stats(associate?[['Minhas trilhas','03','Vinculadas ao seu cadastro'],['Conteúdos disponíveis','10','Das suas três trilhas'],['Trilhas ativas','03','Situação informativa']]:[['Suas trilhas','04','3 ativas e 1 inativa'],['Conteúdos das suas trilhas','12','9 vídeos e 3 PDFs'],['Associados únicos','06','9 participações nas suas trilhas']])+`<div class="mx-hero"><h2>${associate?'Escolha seu próximo caminho.':'Um espaço para desenvolver pessoas.'}</h2><p>${associate?'Explore as trilhas compartilhadas com você.':'Organize os conteúdos e escolha os associados de cada trilha.'}</p></div><h2 class="mx-heading">${associate?'Minhas trilhas':'Trilhas sob sua gestão'}</h2>`+trailCards(associate,true);
+case 'trails':case 'my-trails':return title(associate?'Minhas trilhas':'Suas trilhas',associate?'Explore os caminhos de aprendizagem compartilhados com você.':'Organize conteúdos e participantes em um só lugar.',associate?'':btn('Nova trilha','trail-form'))+stats(associate?[['Trilhas disponíveis','03','Você participa destas trilhas'],['Conteúdos disponíveis','10','Somente das suas trilhas'],['Trilhas ativas','03','Situação informativa']]:[['Trilhas sob sua gestão','04','Somente suas trilhas'],['Trilhas ativas','03','1 trilha inativa'],['Conteúdos','12','Nas suas quatro trilhas']])+trailCards(associate);
+case 'trail':case 'my-trail':return title(trails[0][0],'','',associate?'my-trails':'trails')+`<div class="mx-hero mx-detail"><p>${trails[0][1]}</p><strong>Responsável: Lucas Costa</strong><div class="mx-detail-meta"><span>01 nov — 20 dez 2026</span><strong>Ativa</strong></div><div class="mx-detail-meta"><strong>4 conteúdos${associate?'':' · 3 associados'}</strong></div></div>`+(associate?'':`<div class="mx-actions mx-trail-actions"><button class="mx-button mx-secondary" data-edit="trail-form">Editar trilha</button>${btn('Associados','members',true)}${btn('Novo conteúdo','content-form')}${del('Excluir trilha','trilha')}</div>`)+`<h2>Conteúdos da trilha</h2><p class="mx-subtitle">Sequência sugerida para acompanhar os materiais.</p><div class="mx-lessons">${lessons.map((l,i)=>`<article class="mx-lesson"><span class="mx-lesson-number">0${i+1}</span><div><h3>${l[0]}</h3><p>${l[1]}</p></div>${link('Abrir conteúdo','study')}</article>`).join('')}</div>`;
+case 'trail-form':return form('trail');case 'content-form':return form('content');case 'user-form':return form('user');
+case 'contents':return title('Conteúdos','Materiais das trilhas sob sua responsabilidade.',btn('Novo conteúdo','content-form'))+stats([['Conteúdos','12','Nas suas trilhas'],['Vídeos','09','Formato cadastrado como Vídeo'],['PDFs','03','Formato cadastrado como PDF']])+`<div class="mx-cards">${allLessons.map(l=>`<article class="mx-card"><span class="mx-eyebrow">0${l[3]} · ${l[1]}</span><h3>${l[0]}</h3><p>${trails[l[2]][0]}</p><hr><div class="mx-actions">${link('Ver conteúdo','study')}<button class="mx-link" data-edit="content-form">Editar</button>${del('Excluir','conteúdo')}</div></article>`).join('')}</div>`;
+case 'study':return title(lessons[0][0],'Conteúdo 01 de 04 · Fundamentos de liderança','','my-trail')+`<div class="mx-player"><h2>O papel de<br>quem lidera</h2><button type="button" class="mx-button mx-secondary" data-play>Reproduzir</button><time>0:00</time></div><div class="mx-description"><p>Conheça os princípios da liderança no dia a dia.</p><small>Sequência: 1 · Formato: Vídeo</small><small>Responsável pela trilha: Lucas Costa</small></div>`;
+case 'members':return title('Associados da trilha',trails[0][0],'','trail')+stats([['Associados vinculados','03','Participam desta trilha'],['Conteúdos compartilhados','04','Disponíveis aos participantes'],['Disponíveis para adicionar','03','Associados ainda sem vínculo']])+`<form class="mx-add-member" data-submit="members">${field('Adicionar associado cadastrado','select','Selecione um associado|Daniela Rocha|Eduardo Alves|Fernanda Melo','Somente pessoas ainda não vinculadas à trilha.')}<button type="submit" class="mx-button">Adicionar</button></form><h2 class="mx-heading">Participantes atuais</h2><div class="mx-cards mx-people">${people.slice(0,3).map(p=>`<article class="mx-card"><span class="mx-eyebrow">ASSOCIADO</span><h3>${p[0]}</h3><p>${p[1]}</p><hr>${del('Remover da trilha','vínculo')}</article>`).join('')}</div><p class="mx-subtitle">Remover encerra o vínculo com esta trilha; a conta e as outras participações são preservadas.</p>`;
+case 'users':return title('Usuários','Contas cadastradas na organização.',btn('Novo usuário','user-form'))+stats([['Usuários','08','Contas da organização'],['Associados','06','Perfil Associado'],['Gestores','02','Perfil Gestor']])+`<div class="mx-cards mx-people">${people.map((p,i)=>`<article class="mx-card"><span class="mx-eyebrow">${i<6?'ASSOCIADO':'GESTOR'}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="mx-card-count">${p[2]} trilhas ${i<6?'vinculadas':'sob gestão'}</span><hr><div class="mx-actions">${link('Ver perfil','profile')}<button class="mx-link" data-edit="user-form">Editar</button>${i<6?del('Excluir','usuário'):''}</div></article>`).join('')}</div>`;
+case 'profile':return title('Dados do usuário','','','users')+`<div class="mx-form-layout"><div class="mx-form"><h2>Ana Souza</h2><strong>Associado</strong><dl class="mx-profile"><div><dt>E-mail</dt><dd>${people[0][1]}</dd></div><div><dt>CPF</dt><dd>000.000.000-00</dd></div></dl><div class="mx-actions mx-form-footer"><button class="mx-button" data-edit="user-form">Editar usuário</button>${del('Excluir usuário','usuário')}</div></div>${stats([['Trilhas vinculadas','03','Participações de Ana Souza']])}</div>`;
+case 'login':return `<div class="mx-login"><strong class="mx-logo">masterix</strong><form class="mx-form" data-submit="home"><h1>Entrar</h1><p>Acesse suas trilhas de aprendizagem.</p>${field('E-mail','email','voce@organizacao.com')}${field('Senha','password','Digite sua senha')}<button type="submit" class="mx-button">Entrar</button><p>Precisa de acesso? Fale com o gestor.</p></form></div>`;
+case 'states':return title('Estados de interface')+notice('Associado adicionado','A trilha e seus conteúdos já estão disponíveis para essa pessoa.')+`<div class="mx-empty"><h2>Você ainda não possui trilhas disponíveis.</h2><p>Quando um gestor vincular você a uma trilha, ela aparecerá aqui.</p></div>`+notice('E-mail ou senha inválidos.','Mantenha o e-mail preenchido para tentar novamente.',true)+`<div class="mx-empty"><h2>Remover Ana Souza desta trilha?</h2><p>A conta e as outras participações serão mantidas.</p><div class="mx-actions" style="margin-top:24px">${btn('Cancelar','members',true)}${del('Confirmar','vínculo')}</div></div>`;
+default:return '';
+}
+}
+const mobileMap={'mobile-login':'login','mobile-trails':'my-trails','mobile-form':'trail-form','mobile-study':'study','mobile-menu':'my-trails'};
+function show(next,edit=false){
+view=next;editing=edit;picker.value=next;
+const mobile=next.startsWith('mobile-');const key=mobileMap[next]||next;
+const associate=['my-home','my-trails','my-trail','study'].includes(key);
+stage.classList.toggle('mx-mobile',mobile);stage.classList.toggle('mx-login-stage',key==='login');
+root.querySelector('.mx-name').textContent=associate?'Ana Souza':'Lucas Costa';root.querySelector('.mx-role').textContent=associate?'Associado':'Gestor';
+root.querySelector('.mx-space-label').textContent=associate?'ESPAÇO DE APRENDIZAGEM':'ESPAÇO DE GESTÃO';root.querySelector('.mx-section').textContent=mobile?'masterix':associate?'Aprendizagem':'Gestão';
+const nav=associate?[['Início','my-home'],['Minhas trilhas','my-trails']]:[['Início','home'],['Trilhas','trails'],['Conteúdos','contents'],['Usuários','users']];
+const active=['home','my-home'].includes(key)?key:associate?'my-trails':['content-form','contents'].includes(key)?'contents':['users','profile','user-form'].includes(key)?'users':'trails';
+const navHTML=nav.map(([label,to])=>`<button type="button" data-go="${to}" ${active===to?'aria-current="page"':''}>${label}</button>`).join('');
+root.querySelector('.mx-navigation').innerHTML=navHTML;root.querySelector('.mx-mobile-menu nav').innerHTML=navHTML+`<button type="button" data-go="login">Sair</button>`;
+root.querySelector('.mx-mobile-menu').open=next==='mobile-menu';
+main.innerHTML=(message?notice('Visualização',message):'')+body(key,associate);message='';
+}
+function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{tela:view},privateContent:{editing}}).catch(()=>{});}
+function restore(state){const saved=state?.modelContent?.tela;if([...picker.options].some(o=>o.value===saved))show(saved,Boolean(state?.privateContent?.editing));}
+picker.addEventListener('change',()=>{show(picker.value);save();});
+root.addEventListener('click',e=>{
+const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);save();return;}
+const edit=e.target.closest('[data-edit]');if(edit){show(edit.dataset.edit,true);save();return;}
+const remove=e.target.closest('[data-delete]');if(remove){const member=remove.dataset.delete==='vínculo';root.querySelector('#masterix-confirm-title').textContent=member?'Remover Ana Souza desta trilha?':'Confirmar exclusão?';root.querySelector('.mx-confirm-message').textContent=member?'A conta e as outras participações serão mantidas.':'Deseja excluir este registro?';if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');return;}
+if(e.target.closest('[data-close]')){dialog.close();return;}
+if(e.target.closest('[data-confirm]')){dialog.close();message='Confirmação exibida. Os dados demonstrativos permanecem para avaliação do design.';show(view,editing);return;}
+if(e.target.closest('[data-play]')){message='Área reservada ao player do conteúdo cadastrado.';show(view,editing);}
+});
+root.addEventListener('submit',e=>{e.preventDefault();const target=e.target.dataset.submit;if(target){message='Este é um protótipo visual. Nenhum dado foi enviado ou salvo.';show(target);save();}});
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);});
+show('home');restore(window.openai?.widgetState);
+})();
+</script>
